@@ -4,6 +4,8 @@ __pycache__/
 chroma_store/
 *.db
 .venv/
+.idea/
+.streamlit/
 venv/
 dist/
 *.egg-info/
