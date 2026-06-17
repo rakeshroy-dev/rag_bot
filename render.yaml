@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hr-assistant
+    runtime: python
+    buildCommand: "pip install -e . && pip install sqlalchemy openpyxl python-docx"
+    startCommand: "streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false"
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: TRANSFORMERS_VERBOSITY
+        value: error
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: hr-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    autoDeploy: true

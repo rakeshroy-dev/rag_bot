@@ -1,0 +1,24 @@
+[project]
+name = "hr-bot"
+version = "2.0.0"
+description = "RAG-based HR Assistant — Universal ingest, live DB, auto questions, professional UI"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain",
+    "langchain-core",
+    "langchain-chroma",
+    "langchain-groq",
+    "langchain-huggingface",
+    "langchain-community",
+    "langchain-text-splitters",
+    "chromadb",
+    "sentence-transformers",
+    "pandas",
+    "openpyxl",
+    "python-docx",
+    "python-dotenv",
+    "streamlit",
+    "fpdf2",
+    "pypdf",
+    "sqlalchemy",
+]

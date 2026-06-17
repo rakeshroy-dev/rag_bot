@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  hr-bot:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Persist knowledge base and uploaded files between restarts
+      - ./data:/app/data
+      - ./chroma_store:/app/chroma_store
+    restart: unless-stopped
